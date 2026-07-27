@@ -1,0 +1,32 @@
+Want to do : R(E) 그린거에서 b fix하고 a 만 바꾼 히스토그램 놔두고 a에서 하나 골라서 거기서 mass resolution이 0.4 MeV일때부터 10 MeV일때까지 바꿔가며 shape이 어떻게 바뀌는지를 보여주도록 코드를 변경하고싶어.
+
+그게 사실 가장 표준적인 방법이야. Detector mass resolution은 R(E)를 Gaussian resolution function으로 convolution하면 된다.
+
+네 식이
+
+R(E)=\left|\frac{1}{1-i\,k(E)A}\right|^2
+
+라면, detector가 측정하는 것은 진짜 에너지 E'가 아니라 resolution 때문에 smeared된 값 E이다.
+
+따라서 관측되는 함수는
+
+\boxed{
+R_{\rm obs}(E)
+=
+\int_{-\infty}^{\infty}
+R(E')
+\,G(E-E';\sigma_M)\,
+dE'
+}
+
+여기서
+
+G(E-E';\sigma_M)
+=
+\frac{1}{\sqrt{2\pi}\sigma_M}
+\exp
+\left[
+-\frac{(E-E')^2}{2\sigma_M^2}
+\right]
+
+이다.
